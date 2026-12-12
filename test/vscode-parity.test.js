@@ -6,13 +6,13 @@ const test = require('node:test');
 const commands = require('../commands');
 const resources = require('../resources');
 
-test('SDK, template and CLI versions match the VS Code 2.1.9 baseline', () => {
+test('SDK, template and CLI versions match the pinned baseline', () => {
   const manifest = require('../package.json');
-  assert.equal(manifest.dependencies['codeapp-js'], '2.4.0');
-  assert.equal(manifest.dependencies['codeapp-js-cli'], '1.4.0');
+  assert.equal(manifest.dependencies['codeapp-js'], '2.5.0');
+  assert.equal(manifest.dependencies['codeapp-js-cli'], '1.5.0');
   assert.equal(manifest.overrides['codeapp-js'], '$codeapp-js');
-  assert.equal(require('codeapp-js/package.json').version, '2.4.0');
-  assert.equal(require('codeapp-js-cli/package.json').version, '1.4.0');
+  assert.equal(require('codeapp-js/package.json').version, '2.5.0');
+  assert.equal(require('codeapp-js-cli/package.json').version, '1.5.0');
   const cliRequire = require('node:module').createRequire(require.resolve('codeapp-js-cli'));
   assert.equal(cliRequire.resolve('codeapp-js/package.json'), require.resolve('codeapp-js/package.json'));
   const core = require('codeapp-js-cli');

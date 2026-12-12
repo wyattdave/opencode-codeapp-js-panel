@@ -90,7 +90,7 @@ Use `--environment <id-or-url>` where supported, and quote values containing spa
 
 ## VS Code extension parity
 
-Aligned with `codeappjsext` **2.1.9**, using exact dependencies `codeapp-js-cli` **1.4.0** and `codeapp-js` **2.4.0**. A dependency override keeps the CLI, setup template, agent and skills on the same SDK version. The parity tests cover authentication, table metadata, setup metadata/title, import/flow/deploy routing, local debugger toggling, skill browsing and environment selection before setup.
+Aligned with `codeappjsext` **2.1.9**, using exact dependencies `codeapp-js-cli` **1.5.0** and `codeapp-js` **2.5.0**. A dependency override keeps the CLI, setup template, agent and skills on the same SDK version. The parity tests cover authentication, table metadata, setup metadata/title, import/flow/deploy routing, local debugger toggling, skill browsing and environment selection before setup.
 
 OpenCode supplies the panel, agent, permissions and previews instead of VS Code editor/status-bar controls and Copilot registrations. The Code App agent and workflow skill register automatically; domain skills are optionally installed into `.opencode/skills`, not registered with Copilot. Generated artifacts are deliberately preserved, and resource discovery never invokes terminal pickers. Deploy and flow requests explicitly use non-interactive mode. Environment selections made before setup are remembered by the desktop panel; slash commands and tools must pass `--environment`/`environment` until app configuration exists. This plugin does not modify terminal or system `PATH`.
 
