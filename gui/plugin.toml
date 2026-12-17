@@ -1,0 +1,16 @@
+#:schema ../node_modules/@opencode/plugin/gui-experimental/plugin.schema.json
+id = "codeapp-js"
+name = "Code App"
+version = "1.2.0"
+contract = "1.21"
+description = "Workspace controls, slash commands, and agent tools for Power Platform Code Apps"
+license = "MIT"
+capabilities = ["server-write"]
+
+[[stores]]
+name = "bar"
+scope = "global"
+
+[[stores]]
+name = "workspace"
+scope = "global"
