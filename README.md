@@ -40,7 +40,7 @@ The `codeapp` skill includes the same bundled workflow instructions, plus guidan
 
 ## Desktop side panel
 
-Requires an OpenCode Desktop version supporting the experimental GUI plugin API (`@opencode/plugin` 2.2.0). Add the package to the `plugins` list in your **global** `~/.config/opencode/opencode.json(c)` so Desktop can load the GUI; keep the project entry for server operations. Preserve existing settings and plugin entries.
+Requires OpenCode Desktop v2.6.0+ (GUI plugin contract 1.21, `@opencode/plugin` 2.6.0). The desktop GUI ships as `gui/plugin.toml` and plain CommonJS files loaded directly by Desktop with no compile or build step. Add the package to the `plugins` list in your **global** `~/.config/opencode/opencode.json(c)` so Desktop can load the GUI; keep the project entry for server operations. Preserve existing settings and plugin entries.
 
 **Before sending any chat message:** click **Open controls** in the **Code App** bar at the bottom of the Home/new-session screen. This opens a separate workspace drawer, not a session side panel. Click **Choose folder…** to open the native folder picker; selecting a folder activates it immediately. Use **Change folder…** to pick another. Manual entry is available under **Enter a path manually** as a fallback. Then use **Sign in to Power Apps**, **Set up workspace**, and **Change environment**. No session or model request is created. The folder selection is explicit because the GUI SDK does not expose the new-session draft's selected folder; setup never falls back to the server's workspace.
 
@@ -59,7 +59,7 @@ Click **Hide bar** to remove the bottom Code App bar and close its drawer. This 
 - **Open folder in Explorer** opens the selected folder with the desktop's default file manager. Choosing a mockup opens it directly in Review for sessions, or the default desktop app from the pre-chat drawer.
 - Requests use the active session's server/location, or the explicitly chosen folder in the pre-chat workspace drawer. They never default to the CAP CLI checkout. Power Platform requests are serialized because its runtime uses process-wide state.
 
-OpenCode reloads updated GUI bundles after `npm update codeapp-js-opencode`. Slash commands and tools also work without the desktop GUI.
+To pick up an updated package, reload the plugin from **Settings > Extensions > Plugins** (or restart Desktop). For development, run Desktop with `--plugin-hot` to reload `gui/` source changes in place, use `--plugin-dir <folder>` for a one-launch local plugin folder, and `--plugin-index` to inspect loaded plugins and their contributions. Slash commands and tools also work without the desktop GUI.
 
 ## Commands
 
@@ -100,10 +100,10 @@ OpenCode supplies the panel, agent, permissions and previews instead of VS Code 
 npm install
 npm test
 npm run typecheck
-npm run build
+npm pack --dry-run
 ```
 
-The plugin calls the [`codeapp-js-cli`](https://www.npmjs.com/package/codeapp-js-cli) package's exported functions in `lib/cap-core.js`, including non-interactive resource discovery.
+The GUI lives in `gui/` as `plugin.toml` plus CommonJS `.js` modules, loaded directly by OpenCode Desktop; there is no build step. `npm run typecheck` checks both the server modules and the GUI (`gui/tsconfig.json`, using the bundled `@opencode/plugin` declarations). The plugin calls the [`codeapp-js-cli`](https://www.npmjs.com/package/codeapp-js-cli) package's exported functions in `lib/cap-core.js`, including non-interactive resource discovery.
 
 ## License
 
